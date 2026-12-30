@@ -240,8 +240,12 @@ async def synthesize_scene(text: str, out_mp3: pathlib.Path) -> List[WordCue]:
     import edge_tts
 
     tts_text = clean_for_tts(text)
-    communicate = edge_tts.Communicate(tts_text, VOICE, rate=VOICE_RATE)
-    cues: List[WordCue] = []
+    try:
+        communicate = edge_tts.Communicate(tts_text, VOICE, rate=VOICE_RATE, boundary="WordBoundary")
+    except TypeError:
+        communicate = edge_tts.Communicate(tts_text, VOICE, rate=VOICE_RATE)
+    word_cues: List[WordCue] = []
+    sent_cues: List[WordCue] = []
     audio_bytes = bytearray()
 
     async for chunk in communicate.stream():
@@ -253,18 +257,18 @@ async def synthesize_scene(text: str, out_mp3: pathlib.Path) -> List[WordCue]:
             dur_s = chunk["duration"] / 10_000_000.0
             wtext = str(chunk.get("text", "")).strip()
             if wtext:
-                cues.append(WordCue(text=wtext, start=offset_s, end=offset_s + max(dur_s, 0.05)))
-        elif ctype == "SentenceBoundary" and not cues:
+                word_cues.append(WordCue(text=wtext, start=offset_s, end=offset_s + max(dur_s, 0.05)))
+        elif ctype == "SentenceBoundary":
             offset_s = chunk["offset"] / 10_000_000.0
             dur_s = chunk["duration"] / 10_000_000.0
             words = str(chunk.get("text", "")).split()
             if words:
                 step = max(dur_s, 0.2) / len(words)
                 for i, w in enumerate(words):
-                    cues.append(WordCue(text=w, start=offset_s + i * step, end=offset_s + (i + 1) * step))
+                    sent_cues.append(WordCue(text=w, start=offset_s + i * step, end=offset_s + (i + 1) * step))
 
     out_mp3.write_bytes(bytes(audio_bytes))
-    return cues
+    return word_cues if word_cues else sent_cues
 
 
 def fallback_word_cues(text: str, duration: float) -> List[WordCue]:
@@ -536,7 +540,7 @@ def render_scene_layer(scene_idx: int, fonts: dict, local_t: float, scene_dur: f
     draw_centered_text(draw, scene["title"], 234, fonts["title"], (*GOLD_LIGHT, 255), line_spacing=10)
 
     # Small gold ornament divider
-    div_y = 398 if "\n" in scene["title"] else 334
+    div_y = 420 if "\n" in scene["title"] else 356
     draw.line([(W / 2 - 140, div_y), (W / 2 - 22, div_y)], fill=(*GOLD, 190), width=3)
     draw.polygon(
         [(W / 2, div_y - 10), (W / 2 + 12, div_y), (W / 2, div_y + 10), (W / 2 - 12, div_y)],
