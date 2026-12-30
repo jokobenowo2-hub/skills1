@@ -1,0 +1,31 @@
+name: Render Episode 01
+on:
+  push:
+    branches: [main]
+    paths:
+      - "media/episode-01.mp3"
+      - "episode-01/**"
+      - ".github/workflows/render-episode-01.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check voice-over
+        run: |
+          test -f media/episode-01.mp3 || { echo "Upload media/episode-01.mp3 first."; exit 1; }
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Render vertical video
+        run: python3 episode-01/render.py media/episode-01.mp3 renders/episode-01.mp4
+      - name: Upload rendered MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode-01-video
+          path: renders/episode-01.mp4
+          retention-days: 30
