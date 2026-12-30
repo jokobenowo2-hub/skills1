@@ -8,7 +8,7 @@ on:
       - ".github/workflows/render-episode-01.yml"
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -33,7 +33,7 @@ jobs:
           test -s renders/episode-01.srt
           ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 renders/episode-01.mp4
           ffmpeg -y -i renders/episode-01.mp4 -vf "fps=1/12,scale=270:480,tile=3x3" -frames:v 1 renders/episode-01-qa-sheet.jpg || true
-      - name: Upload rendered MP4 and SRT
+      - name: Upload rendered MP4 and SRT artifact
         uses: actions/upload-artifact@v4
         with:
           name: episode-01-video
@@ -42,3 +42,18 @@ jobs:
             renders/episode-01.srt
             renders/episode-01-qa-sheet.jpg
           retention-days: 30
+      - name: Publish video to GitHub Release (direct download)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="episode-01"
+          NOTES="Video vertikal 9:16 (1080×1920, 30 fps) hasil render otomatis GitHub Actions. Termasuk episode-01.mp4, subtitle episode-01.srt, dan contact sheet QA."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" renders/episode-01.mp4 renders/episode-01.srt renders/episode-01-qa-sheet.jpg --clobber
+          else
+            gh release create "$TAG" renders/episode-01.mp4 renders/episode-01.srt renders/episode-01-qa-sheet.jpg \
+              --target "$GITHUB_SHA" \
+              --latest=false \
+              --title "Episode 01 — Pengantar Ushul Fiqih (Al-Waraqat)" \
+              --notes "$NOTES"
+          fi
