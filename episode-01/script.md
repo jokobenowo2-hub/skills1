@@ -1,28 +1,35 @@
 format: explainer
-length: 91s (mengikuti audio)
-ratio: 9:16
-wpm: measured from supplied voice-over
-max_shot: 12
+length: ~100–120s (mengikuti durasi voice-over otomatis)
+ratio: 9:16 (1080x1920, 30 fps)
+voice: id-ID-ArdiNeural (edge-tts, otomatis di GitHub Actions) atau media/episode-01.mp3
 facts: facts.md
 viewer: pemula yang ingin memahami asal penetapan hukum syariat
 promise: memahami perbedaan fiqih dan ushul fiqih melalui istilah Ashl, Far', dan analogi resep.
 strategy: question ladder
-cta: tonton episode dua
+cta: sampai ketemu di episode dua
 
-| # | time | spoken | on screen | visual | sound |
-|---|---|---|---|---|---|
-| 1 | 0:00–0:10 | Voice-over asli | DARI MANA HUKUM ITU DIKETAHUI? | Judul besar muncul di atas latar kitab dan cahaya keemasan. | Audio narasi asli |
-| 2 | 0:10–0:25 | Voice-over asli | ASHL → DASAR / FAR' → CABANG | Dua kartu konsep tersusun seperti fondasi dan cabang. | Audio narasi asli |
-| 3 | 0:25–0:43 | Voice-over asli | FIQIH / MENGETAHUI HUKUM SYARIAT | Kata FIQIH menjadi fokus; contoh shalat, zakat, jual beli tampil sebagai label. | Audio narasi asli |
-| 4 | 0:43–1:02 | Voice-over asli | USHUL FIQIH / DALIL + METODE | Diagram alur sederhana dari dalil menuju hukum. | Audio narasi asli |
-| 5 | 1:02–1:17 | Voice-over asli | FIQIH = MASAKAN / USHUL = RESEP | Ilustrasi tipografi resep dan hidangan, bergaya editorial. | Audio narasi asli |
-| 6 | 1:17–akhir | Voice-over asli | EPISODE 02 / TUJUH HUKUM SYARIAT | Kartu penutup dengan teaser episode berikutnya. | Audio narasi asli |
+| # | time | spoken | on screen | visual |
+|---|---|---|---|---|
+| 1 | 0:00–0:20 | Pernah bertanya-tanya, dari mana ulama tahu suatu perkara wajib, sunnah, atau haram—padahal ayatnya tidak menyebut kata "wajib" atau "haram" secara langsung? Di sinilah ilmu ushul fiqih bekerja. | USHUL FIQIH / DARI MANA HUKUM DIKETAHUI? | Pembukaan dengan label Wajib, Sunnah, Haram & judul besar |
+| 2 | 0:20–0:42 | Dalam kitab Al-Waraqat, Imam al-Juwaini membuka pembahasan dengan dua kata kunci: Ashl dan Far'—atau Furu'. Ashl adalah dasar tempat sesuatu dibangun, sedangkan far' adalah cabang yang dibangun di atas dasar tersebut. | ASHL & FAR' (FURU') | Diagram fondasi (Ashl) menopang cabang (Far') |
+| 3 | 0:42–1:00 | Lalu apa itu Fiqih? Secara istilah dalam kitab ini, fiqih adalah mengetahui hukum-hukum syariat yang jalannya adalah ijtihad. Jadi, fiqih itu hasil hukumnya—seperti hukum shalat lima waktu, zakat, atau jual beli. | FIQIH / HASIL HUKUM SYARIAT | Kartu contoh: Shalat 5 Waktu, Zakat, Jual Beli |
+| 4 | 1:00–1:15 | Nah, Ushul Fiqih adalah peta jalan dan metode untuk sampai pada hukum fiqih itu: mengenali dalil-dalilnya secara garis besar dan cara berdalil dengannya. | USHUL FIQIH / PETA JALAN & METODE | Diagram alur: Dalil → Metode → Hukum Fiqih |
+| 5 | 1:15–1:45 | Bayangkan fiqih itu seperti masakan jadi di meja makan, sedangkan ushul fiqih adalah resep dan cara membaca takaran bumbunya. Kalau kita hanya menghafal masakan, kita tahu rasanya; kalau kita paham resepnya, kita tahu mengapa rasanya bisa begitu. | ANALOGI / MASAKAN VS RESEP | Perbandingan dua kartu: Masakan Jadi (Fiqih) vs Resep (Ushul) |
+| 6 | 1:45–2:00 | Di episode berikutnya, kita akan masuk ke salah satu bagian paling sering kita dengar sehari-hari: tujuh pembagian hukum syariat menurut Al-Waraqat. Sampai ketemu di episode dua! | EPISODE 02 / 7 HUKUM SYARIAT | Kartu penutup teaser Episode 2 |
 
-## Hooks
-1. Dari mana ulama tahu suatu perkara wajib atau haram?
-2. Bagaimana hukum syariat ditetapkan ketika ayat tidak menyebut kata wajib?
-3. Fiqih adalah hasilnya. Lalu apa sebenarnya ushul fiqih?
+## Narration Text
+Pernah bertanya-tanya, dari mana ulama tahu suatu perkara wajib, sunnah, atau haram—padahal ayatnya tidak menyebut kata "wajib" atau "haram" secara langsung? Di sinilah ilmu ushul fiqih bekerja.
+
+Dalam kitab Al-Waraqat, Imam al-Juwaini membuka pembahasan dengan dua kata kunci: Ashl dan Far'—atau Furu'. Ashl adalah dasar tempat sesuatu dibangun, sedangkan far' adalah cabang yang dibangun di atas dasar tersebut.
+
+Lalu apa itu Fiqih? Secara istilah dalam kitab ini, fiqih adalah mengetahui hukum-hukum syariat yang jalannya adalah ijtihad. Jadi, fiqih itu hasil hukumnya—seperti hukum shalat lima waktu, zakat, atau jual beli.
+
+Nah, Ushul Fiqih adalah peta jalan dan metode untuk sampai pada hukum fiqih itu: mengenali dalil-dalilnya secara garis besar dan cara berdalil dengannya.
+
+Bayangkan fiqih itu seperti masakan jadi di meja makan, sedangkan ushul fiqih adalah resep dan cara membaca takaran bumbunya. Kalau kita hanya menghafal masakan, kita tahu rasanya; kalau kita paham resepnya, kita tahu mengapa rasanya bisa begitu.
+
+Di episode berikutnya, kita akan masuk ke salah satu bagian paling sering kita dengar sehari-hari: tujuh pembagian hukum syariat menurut Al-Waraqat. Sampai ketemu di episode dua!
 
 ## Sources
 - Naskah dan klaim materi: teks Episode 1 yang diberikan pengguna.
-- Durasi render: dibaca dari file MP3 saat workflow berjalan.
+- Durasi render: mengikuti audio voice-over (otomatis dari `edge-tts` atau `media/episode-01.mp3` bila tersedia).

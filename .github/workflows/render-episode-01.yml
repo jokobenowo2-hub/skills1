@@ -12,20 +12,33 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Check voice-over
-        run: |
-          test -f media/episode-01.mp3 || { echo "Upload media/episode-01.mp3 first."; exit 1; }
-      - name: Install FFmpeg
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install FFmpeg and fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-dejavu-core
-      - name: Render vertical video
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core fonts-noto-core
+      - name: Install Python dependencies
+        run: python3 -m pip install --upgrade pip edge-tts Pillow
+      - name: Render vertical video (auto TTS if no MP3 uploaded)
         run: python3 episode-01/render.py media/episode-01.mp3 renders/episode-01.mp4
-      - name: Upload rendered MP4
+      - name: Verify output and generate QA contact sheet
+        run: |
+          test -s renders/episode-01.mp4
+          test -s renders/episode-01.srt
+          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 renders/episode-01.mp4
+          ffmpeg -y -i renders/episode-01.mp4 -vf "fps=1/12,scale=270:480,tile=3x3" -frames:v 1 renders/episode-01-qa-sheet.jpg || true
+      - name: Upload rendered MP4 and SRT
         uses: actions/upload-artifact@v4
         with:
           name: episode-01-video
-          path: renders/episode-01.mp4
+          path: |
+            renders/episode-01.mp4
+            renders/episode-01.srt
+            renders/episode-01-qa-sheet.jpg
           retention-days: 30
